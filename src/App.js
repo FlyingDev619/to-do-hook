@@ -1,24 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import React, { useState } from "react";
+import ToDoAdd from "./components/TodoAdd";
+import ToDoList from "./components/TodoList";
 
 function App() {
+  const [todoList, setTodoList] = useState([]);
+  const [isSelected, setIsSelected] = useState([]);
+
+  const addToList = (todoValue) => {
+    setTodoList((prevState) => [...prevState, todoValue]);
+    setIsSelected((prevState) => [...prevState, false]);
+  };
+
+  const removeFromList = (e, todoId) => {
+    e.stopPropagation();
+
+    setTodoList((prevState) =>
+      prevState.filter((item, index) => index !== todoId),
+    );
+    setIsSelected((prevState) =>
+      prevState.filter((item, index) => index !== todoId),
+    );
+  };
+
+  const handleClicked = (todoId) => {
+    setIsSelected((prevState) => {
+      prevState[todoId] = !prevState[todoId];
+      return prevState;
+    });
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <ToDoAdd addToList={addToList} />
+      <ToDoList
+        todoList={todoList}
+        isSelected={isSelected}
+        handleClicked={handleClicked}
+        removeFromList={removeFromList}
+      />
+    </>
   );
 }
 
