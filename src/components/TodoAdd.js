@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 
-function TodoAdd(props) {
-  const [todoName, setTodoName] = useState("");
+function ToDoAdd(props) {
+  const [toDoName, setToDoName] = useState("");
 
   const handleChange = (e) => {
-    setTodoName(e.target.value);
+    setToDoName(e.target.value);
   };
 
   return (
@@ -14,14 +14,14 @@ function TodoAdd(props) {
         type="text"
         id="myInput"
         placeholder="Title..."
-        value={todoName}
+        value={toDoName}
         onChange={handleChange}
       />
-      <span className="addBtn" onClick={() => props.addToList(todoName)}>
+      <span className="addBtn" onClick={() => props.addToList(toDoName)}>
         Add
       </span>
     </div>
   );
 }
 
-export default TodoAdd;
+export default ToDoAdd;

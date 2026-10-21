@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 
-function TodoListItem(props) {
+function ToDoListItem(props) {
   const [isSelected, setIsSelected] = useState(false);
 
   const handleClicked = () => {
-    setIsSelected((prevState) => !prevState);
+    setIsSelected((prev) => !prev);
     props.handleClicked(props.id);
   };
+
+  useEffect(() => {
+    setIsSelected(props.isSelected);
+  }, [props.isSelected]);
 
   return (
     <li className={isSelected ? "checked" : ""} onClick={handleClicked}>
@@ -21,4 +25,4 @@ function TodoListItem(props) {
   );
 }
 
-export default TodoListItem;
+export default ToDoListItem;

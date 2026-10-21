@@ -1,11 +1,11 @@
 import React, { useEffect } from "react";
-import TodoListItem from "./TodoListItem";
+import ToDoListItem from "./ToDoListItem";
 
-function TodoList(props) {
+function ToDoList(props) {
   return (
     <ul id="myUL">
-      {props.todoList.map((value, index) => (
-        <TodoListItem
+      {props.toDoList.map((value, index) => (
+        <ToDoListItem
           key={index}
           id={index}
           value={value}
@@ -18,4 +18,4 @@ function TodoList(props) {
   );
 }
 
-export default TodoList;
+export default ToDoList;
