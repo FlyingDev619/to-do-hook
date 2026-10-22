@@ -18,7 +18,7 @@ function App() {
     setIsSelected((prev) => prev.filter((_, index) => index !== toDoId));
   };
 
-  const handleClicked = (toDoId) => {
+  const handleClick = (toDoId) => {
     setIsSelected((prev) =>
       prev.map((item, index) => (index === toDoId ? !item : item)),
     );
@@ -30,7 +30,7 @@ function App() {
       <ToDoList
         toDoList={toDoList}
         isSelected={isSelected}
-        handleClicked={handleClicked}
+        handleClick={handleClick}
         removeFromList={removeFromList}
       />
     </>

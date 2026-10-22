@@ -9,7 +9,7 @@ function ToDoList(props) {
           id={index}
           value={value}
           isSelected={props.isSelected[index]}
-          handleClicked={props.handleClicked}
+          handleClick={props.handleClick}
           removeFromList={props.removeFromList}
         />
       ))}

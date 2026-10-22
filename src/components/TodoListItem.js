@@ -3,9 +3,9 @@ import { useState, useEffect } from "react";
 function ToDoListItem(props) {
   const [isSelected, setIsSelected] = useState(false);
 
-  const handleClicked = () => {
+  const handleClick = () => {
     setIsSelected((prev) => !prev);
-    props.handleClicked(props.id);
+    props.handleClick(props.id);
   };
 
   useEffect(() => {
@@ -13,7 +13,7 @@ function ToDoListItem(props) {
   }, [props.isSelected]);
 
   return (
-    <li className={isSelected ? "checked" : ""} onClick={handleClicked}>
+    <li className={isSelected ? "checked" : ""} onClick={handleClick}>
       {props.value}
       <span
         className="close"

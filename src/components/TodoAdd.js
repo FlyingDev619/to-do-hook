@@ -1,7 +1,16 @@
 import { useState } from "react";
 
-function ToDoAdd(props) {
+function ToDoAdd() {
   const [toDoName, setToDoName] = useState("");
+
+  const handleClick = () => {
+    if (toDoName === "") {
+      window.alert("You must write something!");
+      return;
+    }
+    addToList(toDoName);
+    setToDoName("");
+  };
 
   const handleChange = (e) => {
     setToDoName(e.target.value);
@@ -17,7 +26,7 @@ function ToDoAdd(props) {
         value={toDoName}
         onChange={handleChange}
       />
-      <span className="addBtn" onClick={() => props.addToList(toDoName)}>
+      <span className="addBtn" onClick={handleClick}>
         Add
       </span>
     </div>
