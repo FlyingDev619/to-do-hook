@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import ToDoListItem from "./ToDoListItem";
 
 function ToDoList(props) {
