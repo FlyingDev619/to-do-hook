@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function ToDoAdd() {
+function ToDoAdd(props) {
   const [toDoName, setToDoName] = useState("");
 
   const handleClick = () => {
@@ -8,7 +8,7 @@ function ToDoAdd() {
       window.alert("You must write something!");
       return;
     }
-    addToList(toDoName);
+    props.addToList(toDoName);
     setToDoName("");
   };
 
